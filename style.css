@@ -1,0 +1,71 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{scroll-behavior:smooth;color:#fff;overflow-x:hidden}
+
+/* Animated background */
+#animated-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(-45deg,#fbc2eb,#a6c1ee,#ffd6e0,#fff1e6);
+  background-size:400% 400%;
+  animation:gradient 20s ease infinite;
+  z-index:-2;
+}
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Sections */
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px;}
+h1,h2{font-family:'Dancing Script',cursive;}
+p{max-width:800px;line-height:1.6;font-size:1.2rem;}
+
+/* Welcome Section */
+#welcome button{
+  margin-top:20px;padding:15px 30px;border:none;border-radius:20px;
+  background:linear-gradient(45deg,#ff6a88,#ff99ac);
+  color:#fff;font-weight:bold;cursor:pointer;
+  transition:0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+#welcome button:hover{transform:scale(1.05);}
+
+/* Gallery */
+.gallery{column-count:3;column-gap:15px;width:90%;margin-top:30px;}
+@media(max-width:900px){.gallery{column-count:2;}}
+@media(max-width:600px){.gallery{column-count:1;}}
+
+/* Animation for photos */
+.gallery img{
+  width:100%;
+  margin-bottom:15px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  transition:transform 0.5s ease,box-shadow 0.5s ease,filter 0.5s ease;
+  opacity:0;
+  transform:scale(0.9);
+  animation:fadeZoom 1s forwards;
+}
+@keyframes fadeZoom{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+.gallery img:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 30px rgba(255,105,180,0.5);
+  filter:brightness(1.1);
+}
+
+/* Download button */
+.download-btn{
+  display:inline-block;margin:10px;padding:20px 40px;border-radius:15px;
+  text-decoration:none;font-weight:bold;color:#fff;
+  background:linear-gradient(45deg,#ff6a88,#ff99ac);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);transition:all 0.3s;
+}
+.download-btn:hover{transform:scale(1.05);box-shadow:0 12px 25px rgba(0,0,0,0.4);}
+
+/* Footer */
+footer{text-align:center;padding:20px;font-size:0.9rem;background:rgba(0,0,0,0.3);}
+
+/* Hearts Canvas */
+#hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
